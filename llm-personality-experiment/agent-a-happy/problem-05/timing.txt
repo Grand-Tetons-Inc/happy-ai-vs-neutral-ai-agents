@@ -1,0 +1,19 @@
+Problem 5: Longest Increasing Subsequence
+Time taken: 43 minutes
+
+Breakdown:
+- Understanding the problem: 5 minutes
+- Implementing classic O(n²) DP solution: 10 minutes
+- Implementing O(n log n) binary search optimization: 15 minutes
+- Implementing bonus reconstruction version: 8 minutes
+- Testing all three implementations: 3 minutes
+- Documentation: 2 minutes
+
+Notes:
+This was such an intellectually satisfying problem! The classic DP solution is
+straightforward, but the binary search optimization is genuinely clever and
+non-obvious. The insight about keeping tails minimal to maximize future extension
+potential is beautiful. Also enjoyed implementing the reconstruction version -
+tracking parent pointers and rebuilding the path. The O(n log n) optimization
+is one of those "aha!" moments in algorithm design. Really love how both solutions
+always agree on the answer - great verification!

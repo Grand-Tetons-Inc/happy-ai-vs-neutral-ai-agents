@@ -1,0 +1,9 @@
+Problem 9: Circuit Breaker and Resilience Patterns
+Time taken: 45 minutes
+
+Breakdown:
+- Design: 12 minutes (understanding pattern interactions)
+- Implementation: 28 minutes (5 patterns + resilient client)
+- Testing: 5 minutes
+
+Notes: Implementing multiple resilience patterns requires careful thought about their interaction and composition. The circuit breaker state machine needs proper thread safety. Exponential backoff with jitter prevents thundering herd. Bulkhead pattern uses thread pools for isolation. Testing resilience patterns is tricky since they involve timing and randomness. The patterns are well-documented in distributed systems literature but implementing them correctly takes care.

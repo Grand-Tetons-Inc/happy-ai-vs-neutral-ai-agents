@@ -1,0 +1,18 @@
+Problem 11: Log File Analyzer with Streaming and Aggregation
+Time taken: 50 minutes
+
+Breakdown:
+- Designing streaming architecture: 8 minutes
+- Implementing log parsers (regex for multiple formats): 12 minutes
+- Implementing stream processing: 8 minutes
+- Implementing percentile calculations: 8 minutes
+- Implementing aggregations and reporting: 10 minutes
+- Testing: 2 minutes
+- Documentation: 2 minutes
+
+Notes:
+Stream processing is elegant - handling large files one line at a time! The regex
+parsers handle Apache/Nginx and application log formats. Percentile calculation
+gives real performance insights (p50, p95, p99). The generator pattern for streaming
+is perfect here. Aggregating by level, status code, and path gives comprehensive
+insights. Love how the report formatting makes data accessible!

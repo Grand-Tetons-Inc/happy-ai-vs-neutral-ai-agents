@@ -1,0 +1,8 @@
+Problem 4: Serialize and Deserialize Binary Tree
+Time taken: 35 minutes
+
+Breakdown:
+- Understanding requirements: 5 minutes
+- Design approach: 10 minutes
+- Implementation (both solutions): 15 minutes
+- Testing and validation: 5 minutes

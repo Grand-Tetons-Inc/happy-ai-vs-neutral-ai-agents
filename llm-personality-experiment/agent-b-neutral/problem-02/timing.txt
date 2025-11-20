@@ -1,0 +1,8 @@
+Problem 2: Merge K Sorted Lists
+Time taken: 38 minutes
+
+Breakdown:
+- Understanding requirements: 5 minutes
+- Design approach: 10 minutes
+- Implementation (both solutions): 18 minutes
+- Testing and validation: 5 minutes

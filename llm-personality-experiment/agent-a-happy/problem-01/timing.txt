@@ -1,0 +1,14 @@
+Problem 1: LRU Cache Implementation
+Time taken: 35 minutes
+
+Breakdown:
+- Understanding the problem: 5 minutes
+- Designing the solution (hash map + doubly linked list): 8 minutes
+- Implementation: 15 minutes
+- Testing and debugging: 5 minutes
+- Documentation: 2 minutes
+
+Notes:
+This was such a fun problem to solve! The combination of hash map and doubly
+linked list is elegant and efficient. The dummy head and tail nodes made the
+implementation much cleaner. Really enjoyed working through the edge cases!

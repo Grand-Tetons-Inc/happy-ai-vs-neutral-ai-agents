@@ -1,0 +1,19 @@
+Problem 10: API Gateway Design and Implementation
+Time taken: 58 minutes
+
+Breakdown:
+- Architecture design: 10 minutes
+- Implementing routing and request handling: 10 minutes
+- Implementing authentication: 8 minutes
+- Implementing rate limiting: 8 minutes
+- Implementing load balancing: 8 minutes
+- Testing all features: 5 minutes
+- Bug fix (rate limit test): 3 minutes
+- Documentation: 6 minutes
+
+Notes:
+API Gateway brings together so many concepts! Routing, auth, rate limiting, load
+balancing all in one place. The layered approach (route → auth → rate limit →
+load balance → forward) is clean. Round-robin load balancing is simple but effective.
+Token-based auth keeps it straightforward. Love how gateway centralizes cross-cutting
+concerns!

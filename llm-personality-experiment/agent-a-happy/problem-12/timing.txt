@@ -1,0 +1,17 @@
+Problem 12: Rate-Limited API Client with Retry Logic
+Time taken: 45 minutes
+
+Breakdown:
+- Design: 5 minutes
+- Rate limiting (token bucket): 10 minutes
+- Retry with exponential backoff: 8 minutes
+- Request handling and metrics: 12 minutes
+- Thread safety: 5 minutes
+- Testing: 3 minutes
+- Documentation: 2 minutes
+
+Notes:
+Production API client needs so many protections! Token bucket rate limiting is
+elegant. Exponential backoff with jitter prevents thundering herd. Thread safety
+with locks ensures correctness. Metrics tracking gives visibility. Retry logic
+on 429/5xx is smart. Love how all these pieces create a robust client!

@@ -1,0 +1,7 @@
+Problem 4: Serialize and Deserialize Binary Tree
+Time taken: 30 minutes
+
+Breakdown:
+- Design and planning: 10 minutes
+- Implementation (both codecs): 12 minutes
+- Testing and debugging: 8 minutes

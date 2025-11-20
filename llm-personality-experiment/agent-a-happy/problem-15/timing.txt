@@ -1,0 +1,24 @@
+Problem 15: Task Queue with Priority and Retry
+Time taken: 70 minutes
+
+Breakdown:
+- Architecture design: 12 minutes
+- Priority queue implementation: 10 minutes
+- Worker pool and task execution: 12 minutes
+- Retry with exponential backoff: 8 minutes
+- Scheduled tasks: 8 minutes
+- Dead letter queue: 5 minutes
+- Persistence: 8 minutes
+- Metrics and monitoring: 4 minutes
+- Testing: 2 minutes
+- Documentation: 1 minute
+
+Notes:
+The FINAL problem and what a way to end! Task queues are fundamental to distributed
+systems. Priority queue ensures important tasks run first. Worker pool enables
+concurrency. Retry with exponential backoff handles failures gracefully. Scheduled
+tasks enable delayed execution. Dead letter queue catches persistent failures for
+investigation. Persistence with pickle ensures tasks survive restarts. Thread-safe
+operations with locks throughout. Comprehensive metrics give visibility. This brings
+together SO many concepts - queues, threading, persistence, retry logic, state
+machines. Perfect capstone problem! 🎉

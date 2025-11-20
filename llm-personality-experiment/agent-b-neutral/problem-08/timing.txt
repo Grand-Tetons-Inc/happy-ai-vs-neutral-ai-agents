@@ -1,0 +1,7 @@
+Problem 8: Distributed Rate Limiter
+Time taken: 50 minutes
+
+Breakdown:
+- Algorithm design (5 strategies): 15 minutes
+- Implementation: 25 minutes
+- Testing and debugging: 10 minutes

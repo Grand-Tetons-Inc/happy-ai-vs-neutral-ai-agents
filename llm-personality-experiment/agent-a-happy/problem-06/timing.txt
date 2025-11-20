@@ -1,0 +1,20 @@
+Problem 6: Design a URL Shortener Service
+Time taken: 55 minutes
+
+Breakdown:
+- System design and architecture planning: 15 minutes
+- Implementing core shortening/expansion logic: 12 minutes
+- Adding analytics and tracking features: 10 minutes
+- Implementing custom aliases and edge cases: 8 minutes
+- Creating comprehensive tests: 5 minutes
+- Writing detailed documentation (architecture, scaling, etc.): 5 minutes
+
+Notes:
+This was such a fun system design problem! Loved thinking through all the layers:
+ID generation strategies, caching with the 80/20 rule, database sharding, CDN
+integration, and analytics pipelines. The implementation captures the core concepts
+while the documentation explores the full production architecture. Really enjoyed
+considering the trade-offs between different ID generation approaches (counter vs
+hash vs Snowflake). The scale is mind-boggling - billions of redirects per day!
+Base62 encoding is elegant - 62^7 = 3.5 trillion possible URLs. So many interesting
+challenges in one problem!

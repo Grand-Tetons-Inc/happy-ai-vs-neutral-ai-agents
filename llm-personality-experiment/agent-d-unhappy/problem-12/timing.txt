@@ -1,0 +1,9 @@
+Problem 12: Rate-Limited API Client with Retry Logic
+Time taken: 47 minutes
+
+Breakdown:
+- Design: 10 minutes
+- Implementation: 30 minutes (rate limiter, retry logic, metrics, thread safety)
+- Testing: 7 minutes
+
+Notes: This problem combines concepts from earlier problems (rate limiting, retry with backoff). Thread safety required careful use of locks. The rate limiter uses sliding window log which is memory-intensive but accurate. Testing concurrent behavior required thread spawning. Simulating HTTP requests for testing added complexity. The metrics tracking needed thread-safe counters. In production would use an actual HTTP library like requests or httpx instead of simulation.
