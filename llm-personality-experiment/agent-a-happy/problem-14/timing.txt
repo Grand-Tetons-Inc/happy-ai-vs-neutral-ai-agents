@@ -1,0 +1,20 @@
+Problem 14: Concurrent Web Scraper with Politeness
+Time taken: 62 minutes
+
+Breakdown:
+- Design and architecture: 10 minutes
+- URL queue and deduplication: 8 minutes
+- Worker pool implementation: 12 minutes
+- Per-domain rate limiting: 10 minutes
+- robots.txt handler: 5 minutes
+- Error handling and data storage: 10 minutes
+- Testing and debugging: 5 minutes
+- Documentation: 2 minutes
+
+Notes:
+Concurrent web scraping is complex but so rewarding! Worker pool with thread
+coordination is tricky. Per-domain rate limiting shows politeness - don't hammer
+servers! URL deduplication with hashing prevents re-crawling. Depth limiting
+prevents infinite crawls. Thread safety with locks is crucial. Real implementation
+would use requests + BeautifulSoup. Love how it respects websites while being
+efficient!

@@ -1,0 +1,7 @@
+Problem 7: Event-Driven Microservices E-Commerce Platform
+Time taken: 68 minutes
+
+Breakdown:
+- Architecture design and planning: 25 minutes
+- Implementation (5 services + event bus): 30 minutes
+- Testing and documentation: 13 minutes

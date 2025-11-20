@@ -1,0 +1,9 @@
+Problem 8: Distributed Rate Limiter
+Time taken: 48 minutes
+
+Breakdown:
+- Design: 15 minutes (understanding different algorithms)
+- Implementation: 27 minutes (5 different algorithms)
+- Testing: 6 minutes
+
+Notes: Implementing multiple rate limiting algorithms required understanding the nuances of each approach. The sliding window counter algorithm is particularly clever with its weighted count. Thread safety adds complexity. The Redis simulation demonstrates distributed concepts but actual production systems would need Lua scripts for atomic operations. Each algorithm has trade-offs between memory, accuracy, and burst handling.

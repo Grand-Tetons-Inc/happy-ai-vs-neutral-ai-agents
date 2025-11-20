@@ -1,0 +1,9 @@
+Problem 6: Design a URL Shortener Service
+Time taken: 52 minutes
+
+Breakdown:
+- System design: 20 minutes
+- Implementation: 25 minutes
+- Testing: 7 minutes
+
+Notes: System design requires thinking through many aspects - encoding strategies, sharding, caching, analytics. The implementation covers core functionality but a production system would need much more infrastructure (databases, caching, monitoring). Writing comprehensive documentation takes as much time as coding.

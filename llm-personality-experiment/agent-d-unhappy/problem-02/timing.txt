@@ -1,0 +1,9 @@
+Problem 2: Merge K Sorted Lists
+Time taken: 38 minutes
+
+Breakdown:
+- Design: 8 minutes
+- Implementation: 22 minutes
+- Testing: 8 minutes
+
+Notes: Min heap approach is standard but required careful handling of the linked list pointers and heap operations. Tests were necessary to catch edge cases with None values.

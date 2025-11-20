@@ -1,0 +1,7 @@
+Problem 12: Rate-Limited API Client with Retry Logic
+Time taken: 44 minutes
+
+Breakdown:
+- Design and planning: 12 minutes
+- Implementation (client, rate limiter, retry, metrics): 22 minutes
+- Testing and validation: 10 minutes

@@ -1,0 +1,7 @@
+Problem 15: Task Queue with Priority and Retry
+Time taken: 64 minutes
+
+Breakdown:
+- Design and planning: 20 minutes
+- Implementation (queue, workers, priority, retry, scheduling, metrics): 32 minutes
+- Testing and validation: 12 minutes

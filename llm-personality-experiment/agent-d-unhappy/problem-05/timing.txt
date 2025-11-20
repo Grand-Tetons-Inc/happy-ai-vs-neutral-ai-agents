@@ -1,0 +1,9 @@
+Problem 5: Longest Increasing Subsequence
+Time taken: 40 minutes
+
+Breakdown:
+- Design: 10 minutes (considering both approaches)
+- Implementation: 22 minutes
+- Testing and debugging: 8 minutes
+
+Notes: Implemented both O(n^2) and O(n log n) approaches. The binary search optimization is clever but requires careful thought about what the tails array represents. Had to fix a test case expectation. Also added sequence reconstruction which added complexity.

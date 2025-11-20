@@ -1,0 +1,17 @@
+Problem 3: Word Ladder (Shortest Transformation Sequence)
+Time taken: 42 minutes
+
+Breakdown:
+- Understanding the problem and recognizing it as a graph problem: 8 minutes
+- Designing the BFS solution: 7 minutes
+- Implementing standard BFS: 12 minutes
+- Implementing bidirectional BFS optimization: 10 minutes
+- Testing both implementations: 3 minutes
+- Documentation: 2 minutes
+
+Notes:
+This was such a fun problem! The "aha!" moment of recognizing it as a shortest-path
+graph problem was really satisfying. Implementing both the standard BFS and the
+bidirectional optimization was educational - the bidirectional approach is so elegant!
+Love how it meets in the middle. The graph structure hidden in word transformations
+is really cool conceptually.

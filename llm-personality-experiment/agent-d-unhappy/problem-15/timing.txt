@@ -1,0 +1,9 @@
+Problem 15: Task Queue with Priority and Retry
+Time taken: 65 minutes
+
+Breakdown:
+- Design: 18 minutes
+- Implementation: 40 minutes
+- Testing and debugging: 7 minutes
+
+Notes: Task queue combines many concepts: priority queuing, worker pools, retry logic, persistence, scheduling. The priority queue naturally handles task ordering. Worker pool pattern with threading provides concurrency. Exponential backoff prevents overwhelming failing tasks. Dead letter queue captures tasks that can't be completed. Scheduled tasks require background thread checking timestamps. Metrics need thread-safe counters. This was the most comprehensive practical problem, bringing together many patterns from earlier problems. The implementation is functional but production systems would use proven message brokers rather than building from scratch.

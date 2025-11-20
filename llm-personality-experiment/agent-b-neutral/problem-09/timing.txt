@@ -1,0 +1,7 @@
+Problem 9: Circuit Breaker and Resilience Patterns
+Time taken: 48 minutes
+
+Breakdown:
+- Pattern design: 12 minutes
+- Implementation (5 patterns): 26 minutes
+- Integration and testing: 10 minutes

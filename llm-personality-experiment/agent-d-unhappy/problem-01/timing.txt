@@ -1,0 +1,9 @@
+Problem 1: LRU Cache Implementation
+Time taken: 35 minutes
+
+Breakdown:
+- Design: 5 minutes
+- Implementation: 20 minutes
+- Testing: 10 minutes
+
+Notes: Straightforward implementation. Hash map + doubly linked list is the standard approach. Tedious but necessary to handle all the pointer manipulations correctly.

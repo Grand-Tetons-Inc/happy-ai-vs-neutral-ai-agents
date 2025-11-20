@@ -1,0 +1,8 @@
+Problem 11: Log File Analyzer with Streaming and Aggregation
+Time taken: 52 minutes
+
+Breakdown:
+- Format parsing design: 10 minutes
+- Streaming implementation: 18 minutes
+- Percentile calculation: 12 minutes
+- Testing and validation: 12 minutes

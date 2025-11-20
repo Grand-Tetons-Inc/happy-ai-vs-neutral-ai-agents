@@ -1,0 +1,7 @@
+Problem 3: Word Ladder (Shortest Transformation Sequence)
+Time taken: 38 minutes
+
+Breakdown:
+- Design and planning: 12 minutes
+- Implementation (3 approaches): 18 minutes
+- Testing and debugging: 8 minutes

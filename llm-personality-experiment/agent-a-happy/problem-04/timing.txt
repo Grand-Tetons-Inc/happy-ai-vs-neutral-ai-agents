@@ -1,0 +1,17 @@
+Problem 4: Serialize and Deserialize Binary Tree
+Time taken: 40 minutes
+
+Breakdown:
+- Understanding the problem and exploring approaches: 7 minutes
+- Implementing preorder-based solution: 12 minutes
+- Implementing level-order-based solution: 12 minutes
+- Creating comprehensive tests: 6 minutes
+- Documentation: 3 minutes
+
+Notes:
+This was such a satisfying problem! Implementing both preorder and level-order
+approaches was educational - they're both elegant but in different ways. The
+preorder solution is more concise and uses recursion beautifully, while the
+level-order is more intuitive to understand. The null markers (#) make the
+reconstruction foolproof. Love how the traversal pattern naturally guides the
+reconstruction process!

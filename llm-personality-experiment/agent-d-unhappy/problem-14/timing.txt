@@ -1,0 +1,9 @@
+Problem 14: Concurrent Web Scraper with Politeness
+Time taken: 62 minutes
+
+Breakdown:
+- Design: 15 minutes
+- Implementation: 40 minutes
+- Testing and debugging: 7 minutes
+
+Notes: Concurrent web scraping requires coordinating multiple workers, maintaining thread-safe data structures, and implementing politeness (robots.txt, rate limiting). The worker pool pattern with a queue works well. Per-domain rate limiting prevents overwhelming any single server. URL normalization is necessary for deduplication. The implementation simulates HTTP requests for testing but production would use requests/httpx. This was one of the more complex practical problems requiring careful synchronization between threads.

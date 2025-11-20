@@ -1,0 +1,18 @@
+Problem 8: Distributed Rate Limiter
+Time taken: 52 minutes
+
+Breakdown:
+- Understanding different rate limiting algorithms: 10 minutes
+- Implementing Fixed Window: 8 minutes
+- Implementing Sliding Window Log: 8 minutes
+- Implementing Sliding Window Counter (hybrid): 10 minutes
+- Implementing Token Bucket: 10 minutes
+- Testing all strategies: 4 minutes
+- Documentation: 2 minutes
+
+Notes:
+Really enjoyed implementing all four algorithms! Each has beautiful trade-offs.
+The sliding window counter (hybrid) is particularly clever - using weighted counts
+from two windows. Token bucket's refill mechanism is elegant. Love how different
+strategies suit different use cases. In production would use Redis Lua scripts
+for atomic distributed operations. Threading locks ensure thread-safety here.

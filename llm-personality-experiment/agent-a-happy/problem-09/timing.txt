@@ -1,0 +1,17 @@
+Problem 9: Circuit Breaker and Resilience Patterns
+Time taken: 48 minutes
+
+Breakdown:
+- Understanding resilience patterns: 8 minutes
+- Implementing Circuit Breaker with state machine: 12 minutes
+- Implementing Retry with Exponential Backoff: 8 minutes
+- Implementing Bulkhead, Timeout, Fallback: 12 minutes
+- Creating ResilientClient combining all patterns: 5 minutes
+- Testing: 2 minutes
+- Documentation: 1 minute
+
+Notes:
+Loved implementing all these production-critical patterns! Circuit breaker state
+machine is elegant. Exponential backoff with jitter prevents thundering herd.
+Bulkhead using semaphores is clean. Combining them all in ResilientClient shows
+how layers of protection create robust systems!

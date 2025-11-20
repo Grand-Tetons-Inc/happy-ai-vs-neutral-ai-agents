@@ -1,0 +1,8 @@
+Problem 5: Longest Increasing Subsequence
+Time taken: 36 minutes
+
+Breakdown:
+- Understanding requirements: 5 minutes
+- Design approach: 9 minutes
+- Implementation (multiple solutions): 17 minutes
+- Testing and validation: 5 minutes

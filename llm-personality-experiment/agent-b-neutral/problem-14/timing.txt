@@ -1,0 +1,9 @@
+Problem 14: Concurrent Web Scraper with Politeness
+Time taken: 68 minutes
+
+Breakdown:
+- Architecture design: 15 minutes
+- Worker pool implementation: 20 minutes
+- Politeness features (robots.txt, rate limiting): 18 minutes
+- URL management and extraction: 10 minutes
+- Testing: 5 minutes

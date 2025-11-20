@@ -1,0 +1,15 @@
+Problem 2: Merge K Sorted Lists
+Time taken: 38 minutes
+
+Breakdown:
+- Understanding the problem and exploring approaches: 7 minutes
+- Designing the heap-based solution: 8 minutes
+- Implementation (including handling comparison edge cases): 15 minutes
+- Creating comprehensive tests: 6 minutes
+- Documentation: 2 minutes
+
+Notes:
+This was a really enjoyable problem! The heap approach is so elegant compared to
+naive merging. Had to be careful with the comparison issue (nodes aren't directly
+comparable), so used unique IDs as tiebreakers. The dummy head pattern made list
+building much cleaner. Love how the time complexity improves from O(KN) to O(N log K)!

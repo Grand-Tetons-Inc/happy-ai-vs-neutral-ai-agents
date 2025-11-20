@@ -1,0 +1,8 @@
+Problem 13: Database Migration Tool
+Time taken: 52 minutes
+
+Breakdown:
+- Design and architecture: 12 minutes
+- Core migration logic: 20 minutes
+- Rollback and validation: 12 minutes
+- Testing and debugging: 8 minutes

@@ -1,0 +1,7 @@
+Problem 13: Database Migration Tool
+Time taken: 48 minutes
+
+Breakdown:
+- Design and planning: 14 minutes
+- Implementation (parser, apply, rollback, templates): 24 minutes
+- Testing and validation: 10 minutes

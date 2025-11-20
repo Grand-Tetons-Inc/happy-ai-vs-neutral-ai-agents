@@ -1,0 +1,9 @@
+Problem 3: Word Ladder (Shortest Transformation Sequence)
+Time taken: 42 minutes
+
+Breakdown:
+- Design: 10 minutes
+- Implementation: 24 minutes
+- Testing: 8 minutes
+
+Notes: BFS is the obvious choice for shortest path. Implementation was straightforward but generating all one-letter transformations requires careful iteration. Added path tracking version as well to make testing more transparent.

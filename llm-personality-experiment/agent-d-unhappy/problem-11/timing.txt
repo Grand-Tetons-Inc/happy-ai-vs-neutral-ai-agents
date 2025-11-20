@@ -1,0 +1,9 @@
+Problem 11: Log File Analyzer with Streaming and Aggregation
+Time taken: 50 minutes
+
+Breakdown:
+- Design: 12 minutes (stream processing approach, parser design)
+- Implementation: 32 minutes (parsers, streaming, statistics, filtering)
+- Testing: 6 minutes
+
+Notes: Stream processing is essential for handling large files. The chunk-based reading with buffer management handles line boundaries correctly. Implementing multiple parsers required careful regex work. Percentile calculation is straightforward for moderate datasets but would need approximation algorithms for truly huge datasets. The iterator pattern makes the code clean and memory-efficient. Creating realistic sample logs for testing took extra time.

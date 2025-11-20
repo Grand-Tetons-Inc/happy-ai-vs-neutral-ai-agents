@@ -1,0 +1,20 @@
+Problem 7: Event-Driven Microservices E-Commerce Platform
+Time taken: 68 minutes
+
+Breakdown:
+- Architecture design and event flow planning: 18 minutes
+- Implementing Event Bus and Event model: 10 minutes
+- Implementing all 5 microservices: 25 minutes
+- Implementing Saga pattern with compensating transactions: 10 minutes
+- Testing both success and failure scenarios: 3 minutes
+- Documentation: 2 minutes
+
+Notes:
+This was a FANTASTIC problem! So much fun designing event-driven architecture!
+The Saga pattern with compensating transactions is elegant - handling distributed
+transactions without 2PC. Love how services are decoupled and communicate only
+through events. The choreography-based saga (vs orchestration) gives services
+autonomy. Really enjoyed implementing the complete flow from order creation through
+shipping, plus the failure scenario with inventory compensation. Event sourcing
+with the event store is powerful - complete audit trail! In production would use
+Kafka for the event bus. This problem showcases so many distributed systems patterns!

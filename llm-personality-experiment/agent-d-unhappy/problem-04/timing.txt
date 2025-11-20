@@ -1,0 +1,9 @@
+Problem 4: Serialize and Deserialize Binary Tree
+Time taken: 33 minutes
+
+Breakdown:
+- Design: 7 minutes
+- Implementation: 18 minutes
+- Testing: 8 minutes
+
+Notes: Preorder traversal is the standard approach. The iterator pattern for deserialization is cleaner than manually tracking indices. Helper functions for testing added some overhead but made verification easier.

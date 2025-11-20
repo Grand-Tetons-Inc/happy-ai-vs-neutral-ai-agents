@@ -1,0 +1,9 @@
+Problem 7: Event-Driven Microservices E-Commerce Platform
+Time taken: 68 minutes
+
+Breakdown:
+- System design: 25 minutes (architecture, event flows, saga patterns)
+- Implementation: 35 minutes (5 services, event bus, saga logic)
+- Testing: 8 minutes
+
+Notes: This was the most complex problem. Event-driven architecture with saga patterns requires careful design of service boundaries, event flows, and compensating transactions. The implementation demonstrates core concepts but production systems need much more infrastructure (message brokers, persistent storage, monitoring). Dealing with eventual consistency and distributed transactions is inherently complex. This problem required the most mental effort.

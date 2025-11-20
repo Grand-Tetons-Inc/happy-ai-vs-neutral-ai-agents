@@ -1,0 +1,8 @@
+Problem 1: LRU Cache Implementation
+Time taken: 32 minutes
+
+Breakdown:
+- Understanding requirements: 5 minutes
+- Design approach: 8 minutes
+- Implementation: 14 minutes
+- Testing and validation: 5 minutes

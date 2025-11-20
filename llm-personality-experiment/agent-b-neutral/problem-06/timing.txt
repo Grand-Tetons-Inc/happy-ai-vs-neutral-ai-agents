@@ -1,0 +1,8 @@
+Problem 6: Design a URL Shortener Service
+Time taken: 52 minutes
+
+Breakdown:
+- System design and architecture: 15 minutes
+- Implementation (single and distributed): 25 minutes
+- Testing and debugging: 8 minutes
+- Documentation: 4 minutes
