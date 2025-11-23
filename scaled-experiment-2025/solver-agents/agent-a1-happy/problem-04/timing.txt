@@ -1,0 +1,66 @@
+Serialize/Deserialize Binary Tree - Time Breakdown
+===================================================
+
+Total Time: ~50 minutes
+
+Phase Breakdown:
+----------------
+
+1. Understanding the Problem (6 minutes)
+   - Read and analyzed the requirements
+   - Understood need to preserve complete tree structure
+   - Realized null markers are essential for unambiguous encoding
+   - Thought about different traversal approaches
+
+2. Solution Design (12 minutes)
+   - Designed pre-order (DFS) approach (4 min)
+     * Recursive serialization: root, left, right
+     * Iterator-based deserialization
+     * Null markers for empty nodes
+   - Designed level-order (BFS) approach (4 min)
+     * Queue-based serialization level by level
+     * Queue-based reconstruction matching structure
+   - Designed compact parentheses notation (4 min)
+     * Human-readable format with nested parentheses
+     * Parsing logic for reconstruction
+     * More complex but more elegant output
+
+3. Implementation (18 minutes)
+   - Implemented TreeNode class and helpers (2 min)
+   - Implemented pre-order codec (5 min)
+     * Recursive serialize
+     * Iterator-based deserialize with inner DFS function
+   - Implemented level-order codec (6 min)
+     * Queue-based serialize
+     * Index-based deserialize with queue
+   - Implemented compact codec (5 min)
+     * Recursive serialize with conditional parentheses
+     * Complex parsing with parenthesis matching
+
+4. Testing (10 minutes)
+   - Test 1: Simple tree (1 min)
+   - Test 2: Empty tree (1 min)
+   - Test 3: Single node (1 min)
+   - Test 4: Left-skewed tree (1 min)
+   - Test 5: Right-skewed tree (1 min)
+   - Test 6: Complete tree (1 min)
+   - Test 7: Negative values (1 min)
+   - Test 8: Large tree (1 min)
+   - Added helper functions for tree equality checking (2 min)
+
+5. Documentation (4 minutes)
+   - Wrote enthusiastic README comparing three approaches
+   - Added comprehensive docstrings
+   - Created visual tree example
+   - Documented trade-offs between approaches
+
+Notes:
+------
+- Three approaches showcase different traversal patterns beautifully
+- Pre-order is most elegant in implementation
+- Level-order is most intuitive to understand
+- Compact format is most human-readable in output
+- Iterator pattern for pre-order deserialization is brilliant
+- All three approaches handle edge cases perfectly
+- Testing all three codecs together validated correctness
+- This problem is a perfect demonstration of tree traversal mastery!

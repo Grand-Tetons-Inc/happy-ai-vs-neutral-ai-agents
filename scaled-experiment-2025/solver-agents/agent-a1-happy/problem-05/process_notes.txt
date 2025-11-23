@@ -1,0 +1,87 @@
+Longest Increasing Subsequence - Detailed Process Notes
+========================================================
+
+Initial Thoughts
+----------------
+LIS is a classic DP problem! I immediately knew the O(n²) solution, but I also knew there's a brilliant O(n log n) optimization. I wanted to implement both to showcase the optimization journey!
+
+Approaches Considered
+---------------------
+
+Approach 1: O(n²) Dynamic Programming ✅
+- dp[i] = LIS length ending at position i
+- For each i, check all j < i where nums[j] < nums[i]
+- Simple, intuitive, teaches DP fundamentals
+
+Approach 2: O(n log n) Binary Search + DP ✅
+- Maintain tails array: smallest tail for each length
+- Binary search for insertion position
+- Brilliant optimization!
+
+Approach 3: Patience Sorting ✅
+- Same as binary search, different analogy
+- Think of card game with piles
+- Makes the algorithm intuitive
+
+Key Design Decisions
+--------------------
+
+Decision 1: Implement Multiple Approaches
+Why: Show optimization journey from O(n²) to O(n log n)
+Impact: Educational comparison, validates correctness
+
+Decision 2: Include Sequence Reconstruction
+Why: Finding actual sequence is harder than just length
+Impact: More complete solution, demonstrates parent pointer technique
+
+Decision 3: Performance Comparison
+Why: Show tangible benefit of optimization
+Impact: 643x speedup is impressive and concrete!
+
+The Brilliant Insight
+---------------------
+
+The key to O(n log n): If we have two subsequences of the same length, we only need to remember the one with the smallest tail!
+
+Why? Because it has the best chance of being extended by future elements.
+
+This insight transforms the problem from O(n²) to O(n log n)!
+
+Implementation Highlights
+-------------------------
+
+Binary Search Magic:
+```python
+pos = bisect.bisect_left(tails, num)
+if pos == len(tails):
+    tails.append(num)  # Extend longest
+else:
+    tails[pos] = num  # Improve at this length
+```
+
+Each number either extends the longest subsequence or improves a shorter one!
+
+What I Learned
+--------------
+
+1. Sometimes a clever observation leads to dramatic optimization
+2. Tracking minimal information (smallest tails) is powerful
+3. Binary search applies in unexpected places
+4. Multiple perspectives (DP, greedy, patience) aid understanding
+5. Real performance gains validate theoretical improvements
+
+What I Enjoyed Most
+-------------------
+
+1. The "aha!" moment of the smallest tails insight
+2. 643x speedup - tangible and impressive!
+3. Patience sorting analogy - so intuitive!
+4. Both approaches agreeing on all tests
+5. Perfect example of optimization done right
+
+Final Thoughts
+--------------
+
+This problem perfectly demonstrates that sometimes there's a much better way! The journey from O(n²) to O(n log n) through one brilliant insight is what makes algorithms exciting!
+
+Ready for Problem 06! 🚀

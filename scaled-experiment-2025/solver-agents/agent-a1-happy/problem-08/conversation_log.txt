@@ -1,0 +1,26 @@
+Problem 08: Distributed Rate Limiter - Conversation Log
+
+"Rate limiting! Such a critical pattern for protecting services!"
+
+Phase 1: Algorithm Research
+"Three algorithms to implement - let me understand each one:"
+- Fixed Window: "Simple counter per time window - fast!"
+- Sliding Window Log: "Store all timestamps - precise!"
+- Token Bucket: "Tokens refill over time - handles bursts elegantly!"
+
+Phase 2: Design
+"Redis will be the storage backend - perfect for distributed rate limiting!"
+"Need thread-safe operations - locks will simulate Redis atomicity"
+
+Phase 3: Implementation
+Fixed Window: "Just increment a counter - so simple and fast!"
+Sliding Window Log: "Sorted sets are perfect for this - remove old, count remaining"
+Token Bucket: "The refill math is beautiful - tokens = min(capacity, tokens + time_passed * rate)"
+
+Phase 4: Testing
+"All algorithms working! And look at that throughput - 566K req/sec!"
+
+Key Moment: Seeing token bucket handle bursts perfectly
+"It allows initial burst up to capacity, then smoothly enforces the rate. Elegant!"
+
+This was fantastic - love comparing algorithm trade-offs!

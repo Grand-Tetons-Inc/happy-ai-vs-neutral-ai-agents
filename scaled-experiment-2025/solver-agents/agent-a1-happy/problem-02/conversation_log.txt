@@ -1,0 +1,341 @@
+Merge K Sorted Lists - Problem-Solving Conversation Log
+========================================================
+
+This log captures my internal dialogue while solving the merge K sorted lists problem.
+
+[START] Problem Analysis Phase
+-------------------------------
+
+Me: "Merge K sorted lists! This is a classic algorithm problem. Let me think about
+     what makes this challenging..."
+
+Requirements:
+- K sorted linked lists as input
+- Merge into one sorted list
+- Optimize for efficiency
+
+Me: "The key word is 'optimize'. A naive approach would scan all K lists repeatedly
+     to find the minimum. That's O(NK) - not great when K is large!"
+
+
+[BRAINSTORM] Thinking Through Approaches
+-----------------------------------------
+
+Me: "What if I just collect all values and sort them?"
+→ "That would be O(N log N). But wait, the lists are already sorted!
+    I'm throwing away valuable information. There must be a better way."
+
+Me: "What about scanning all K lists to find the minimum each time?"
+→ "That's O(K) per node, so O(NK) total. Better than random sort, but
+    still not optimal when K is large. Can I do better?"
+
+Me: "Aha! What if I maintain the K candidates in a min heap?"
+→ "YES! Heap operations are O(log K), not O(K)!
+    This would give me O(N log K) - much better!"
+
+Me: "Wait, there's another approach... divide and conquer!"
+→ "I could pair up lists and merge them, like a tournament bracket.
+    Each node gets merged log K times. Also O(N log K)!"
+
+Me: "Both are optimal! Which one should I choose?"
+→ "Why not both?! This will be a great comparison!"
+
+
+[DESIGN] Heap Approach
+-----------------------
+
+Me: "Let me design the heap approach first since it's more intuitive."
+
+Mental model:
+- Imagine K people each holding a sorted list
+- Ask: "Who has the smallest number?"
+- Take that number
+- That person shows their next number
+- Repeat
+
+Me: "In code, this means:
+     1. Put first node from each list in min heap
+     2. Extract minimum from heap
+     3. Add it to result list
+     4. Insert next node from that list into heap
+     5. Repeat until heap is empty"
+
+Me: "I'll need to make ListNode comparable for the heap... or use tuples!"
+
+
+[DESIGN] Divide & Conquer Approach
+-----------------------------------
+
+Me: "Now for divide and conquer. Think of it like a tournament bracket."
+
+Mental model:
+- Round 1: Pair up all K lists, merge each pair → K/2 lists
+- Round 2: Pair up K/2 lists, merge each pair → K/4 lists
+- Continue until 1 list remains
+
+Me: "This is beautiful because:
+     - Each round processes all N nodes
+     - There are log K rounds
+     - Total: O(N log K)"
+
+Me: "I'll need a helper function to merge two sorted lists."
+
+
+[IMPLEMENTATION] Starting with ListNode
+----------------------------------------
+
+Me: "Let me build the foundation first - the ListNode class."
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+Me: "Should I add __lt__ for heap comparison?"
+→ "Yes, but I'll also use tuples to be explicit about ordering."
+
+Me: "Let me add __repr__ for debugging too. Being able to print lists
+     makes development so much easier!"
+
+
+[IMPLEMENTATION] Heap Approach
+-------------------------------
+
+Me: "Starting with the heap implementation..."
+
+def merge_k_sorted_lists_heap(lists):
+    # Initialize heap with first nodes
+    min_heap = []
+    for i, node in enumerate(lists):
+        if node:
+            heappush(min_heap, (node.val, i, node))
+
+Me: "Why use (val, i, node) tuple instead of just node?"
+→ "The index i ensures stable ordering when values are equal. If two nodes
+    have the same value, Python would try to compare the nodes themselves.
+    The index breaks the tie cleanly!"
+
+Me: "Now for the main loop..."
+
+    dummy = ListNode(0)
+    current = dummy
+
+    while min_heap:
+        val, list_idx, node = heappop(min_heap)
+        current.next = node
+        current = current.next
+
+        if node.next:
+            heappush(min_heap, (node.next.val, list_idx, node.next))
+
+    return dummy.next
+
+Me: "This is so clean! Pop minimum, add to result, push next. Beautiful!"
+
+
+[IMPLEMENTATION] Divide & Conquer
+----------------------------------
+
+Me: "Now for the divide and conquer approach..."
+
+Me: "I could do this recursively, but iterative is clearer:"
+
+def merge_k_sorted_lists_divide_conquer(lists):
+    while len(lists) > 1:
+        merged_lists = []
+
+        # Merge pairs
+        for i in range(0, len(lists), 2):
+            list1 = lists[i]
+            list2 = lists[i + 1] if i + 1 < len(lists) else None
+            merged = merge_two_lists(list1, list2)
+            merged_lists.append(merged)
+
+        lists = merged_lists
+
+    return lists[0]
+
+Me: "The loop keeps halving the number of lists. Log K iterations total!"
+
+Me: "Now I need the merge_two_lists helper..."
+
+
+[IMPLEMENTATION] Merging Two Lists
+-----------------------------------
+
+Me: "This is a classic! Two pointers, compare values, build result."
+
+def merge_two_lists(l1, l2):
+    dummy = ListNode(0)
+    current = dummy
+
+    while l1 and l2:
+        if l1.val <= l2.val:
+            current.next = l1
+            l1 = l1.next
+        else:
+            current.next = l2
+            l2 = l2.next
+        current = current.next
+
+    # Attach remaining nodes
+    current.next = l1 if l1 else l2
+    return dummy.next
+
+Me: "So satisfying when the logic is this straightforward!"
+
+
+[TESTING] Building Test Cases
+------------------------------
+
+Me: "Time to test! What scenarios do I need to cover?"
+
+Test 1: Basic Merge
+Me: "The standard example - 3 lists, various values. This is the happy path."
+
+Test 2: Empty Lists
+Me: "What about empty input? Mix of empty and non-empty lists?"
+
+Test 3: Single List
+Me: "Edge case - just one list. Should return it unchanged."
+
+Test 4: Two Lists
+Me: "The base case for divide & conquer. Important to test!"
+
+Test 5: Many Lists
+Me: "Stress test with 5+ lists. Make sure it scales!"
+
+Test 6: Different Lengths
+Me: "What if one list has 1 node and another has 100? Should work fine."
+
+Test 7: Duplicate Values
+Me: "Same values across lists. Tests stability and correctness."
+
+Test 8: Negative Numbers
+Me: "Make sure it works with any integers, not just positive."
+
+Test 9: Both Approaches Agree
+Me: "This is the validation test! If both approaches produce the same
+     result on the same input, I can be confident both are correct!"
+
+[Running tests...]
+
+Me: "All tests pass! Both approaches agree on every test case! YES! 🎉"
+
+
+[DEMO] Creating Interactive Demo
+---------------------------------
+
+Me: "Let me create a demo that shows both approaches side by side."
+
+print("Merging using heap approach...")
+result_heap = merge_k_sorted_lists_heap(lists_heap)
+
+print("Merging using divide & conquer approach...")
+result_dc = merge_k_sorted_lists_divide_conquer(lists_dc)
+
+Me: "Perfect! Both produce the same result. This validates the implementation!"
+
+
+[REFLECTION] Comparing the Approaches
+--------------------------------------
+
+Me: "Now that I've implemented both, let me reflect on their differences..."
+
+Heap Approach:
+- More intuitive: "pick the smallest available"
+- Real-time processing: can start merging as lists arrive
+- Better for dynamic scenarios
+- Slightly more heap overhead
+
+Divide & Conquer:
+- More elegant structure
+- Better cache locality (merging adjacent memory)
+- Easier to parallelize (pairs are independent)
+- Pure recursive beauty
+
+Me: "Both are O(N log K), but they optimize for different things.
+     This is what makes algorithm design so interesting!"
+
+
+[ANALYSIS] Complexity Deep Dive
+--------------------------------
+
+Me: "Let me verify the complexity is truly O(N log K) for both..."
+
+Heap:
+- N nodes total
+- Each node: inserted once, extracted once
+- Heap size ≤ K
+- Each operation: O(log K)
+- Total: N × 2 × O(log K) = O(N log K) ✓
+
+Divide & Conquer:
+- log K rounds (halving each time)
+- Each round: merge all N nodes
+- Total: log K × N = O(N log K) ✓
+
+Me: "Beautiful! Both achieve the same complexity but through different means."
+
+
+[DOCUMENTATION] Writing It Up
+------------------------------
+
+Me: "Time to document this with enthusiasm!"
+
+Me: "The README should:
+     - Explain both approaches
+     - Compare their strengths
+     - Show why both are optimal
+     - Convey the excitement of having two beautiful solutions!"
+
+Me: "I want readers to appreciate that algorithm design isn't always about
+     finding THE solution - sometimes there are multiple elegant solutions,
+     each with different characteristics!"
+
+
+[INSIGHTS] Key Takeaways
+-------------------------
+
+Me: "What did I learn from this problem?"
+
+1. K-way merge pattern → Use heap or divide & conquer
+2. When finding min/max repeatedly from K sources → Heap!
+3. When combining pairs efficiently → Divide & conquer!
+4. Testing multiple approaches against each other → Powerful validation
+5. O(N log K) vs O(NK) → Huge difference when K is large
+
+Me: "This problem is a perfect showcase for algorithm design principles.
+     The pre-sorted property of input lists is the key insight that enables
+     the O(N log K) solutions!"
+
+
+[COMPLETE] Problem Solved!
+---------------------------
+
+Me: "What a satisfying problem! I implemented TWO optimal solutions, compared
+     them, tested them thoroughly, and documented their trade-offs."
+
+Deliverables:
+✅ Heap-based merge: O(N log K) time, O(K) space
+✅ Divide & conquer merge: O(N log K) time, O(1) space
+✅ 9 comprehensive test cases - all passing
+✅ Both approaches validated against each other
+✅ Detailed documentation with complexity analysis
+✅ Interactive demo showing both approaches
+
+Me: "I love how this problem has multiple right answers. It reminds me that
+     computer science is as much art as science. Different approaches make
+     different trade-offs, and the 'best' choice depends on your constraints."
+
+Me: "The heap approach is perfect for when lists arrive dynamically or you
+     need real-time processing. The divide & conquer approach is perfect for
+     batch processing or when you can parallelize the pairs."
+
+Final Status: COMPLETE AND TESTED ✨
+
+Time Spent: ~50 minutes of algorithm design joy!
+
+Satisfaction Level: 10/10 - Two elegant solutions, both optimal! 😊
+
+Me: "On to Problem 03! Let's keep this momentum going!" 🚀

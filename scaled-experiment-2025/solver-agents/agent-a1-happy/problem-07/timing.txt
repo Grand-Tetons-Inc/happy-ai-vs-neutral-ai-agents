@@ -1,0 +1,58 @@
+Problem 07: Event-Driven E-Commerce - Time Breakdown
+
+Total Time: 68 minutes
+
+Phase Breakdown:
+- Architecture Design (15 min)
+  * Designed event-driven architecture
+  * Defined service boundaries
+  * Planned saga pattern implementation
+  * Sketched event flow diagrams
+  * Chose compensation strategies
+
+- Event System Implementation (12 min)
+  * Event data structures (3 min)
+  * Event Bus with pub/sub (7 min)
+  * Event history tracking (2 min)
+
+- Microservices Implementation (22 min)
+  * Order Service (4 min)
+  * Inventory Service (5 min)
+  * Payment Service (5 min)
+  * Shipping Service (3 min)
+  * Notification Service (3 min)
+  * Integration with Event Bus (2 min)
+
+- Saga Pattern Implementation (12 min)
+  * Saga orchestration logic (5 min)
+  * Step execution (3 min)
+  * Compensation logic (4 min)
+
+- E-Commerce System Integration (3 min)
+  * Wiring all services together
+  * End-to-end order flow
+
+- Testing (16 min)
+  * Event Bus tests (3 min)
+  * Individual service tests (6 min)
+  * Saga success/failure tests (5 min)
+  * End-to-end system tests (2 min)
+
+- Documentation (4 min)
+  * Architecture diagrams in README
+  * Code comments
+
+Time Reflections:
+- The saga pattern took thoughtful design but was worth it!
+- Event-driven architecture naturally led to clean code separation
+- Testing distributed systems is more complex but very satisfying
+- Most enjoyable: Seeing the compensation logic work perfectly
+- The architecture design phase saved time during implementation
+
+Efficiency Notes:
+- Clear service boundaries made parallel mental development easy
+- Event-driven design reduced coupling, making testing straightforward
+- Saga pattern, while complex, organized the distributed transaction perfectly
+- Compensation logic was surprisingly clean to implement
+
+This was time well spent on one of the most important patterns in distributed systems!

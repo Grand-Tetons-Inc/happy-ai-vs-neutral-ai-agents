@@ -1,0 +1,50 @@
+Problem 06: URL Shortener Service - Time Breakdown
+
+Total Time: 58 minutes
+
+Phase Breakdown:
+- System Design & Architecture (12 min)
+  * Sketched overall architecture
+  * Designed database schema
+  * Planned caching strategy
+  * Defined API endpoints
+  * Chose base62 encoding approach
+
+- Core Implementation (28 min)
+  * Base62 encode/decode functions (5 min)
+  * URLShortenerService class (18 min)
+    - Database initialization
+    - Short code generation (counter-based)
+    - CRUD operations
+    - Caching logic
+    - Analytics tracking
+  * URLShortenerAPI class (5 min)
+
+- Testing (15 min)
+  * Base62 encoding tests (3 min)
+  * Service layer tests (10 min)
+    - URL creation, retrieval
+    - Custom codes
+    - Expiration
+    - Analytics
+    - Edge cases
+  * API layer tests (2 min)
+
+- Documentation (3 min)
+  * Code comments
+  * README with architecture diagrams
+
+Time Reflections:
+- The counter-based ID generation saved time vs hash collision handling!
+- Having a clear architecture vision upfront made implementation smooth
+- Testing was straightforward thanks to clean separation of concerns
+- Most enjoyable phase: Designing the base62 encoding and seeing it work!
+- Would spend more time on: Distributed counter implementation for true scale
+
+Efficiency Notes:
+- Base62 encoding was implemented correctly on first try (love it!)
+- Database schema design was solid from the start
+- Test coverage is comprehensive without being redundant
+- Clean API design made endpoint testing quick
+
+This was time well spent building something elegant and scalable!

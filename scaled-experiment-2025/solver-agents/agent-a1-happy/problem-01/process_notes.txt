@@ -1,0 +1,176 @@
+LRU Cache - Detailed Process Notes
+===================================
+
+Initial Thoughts
+----------------
+When I first saw this problem, I got excited! LRU Cache is one of those classic problems that beautifully demonstrates how combining data structures creates something greater than the sum of its parts. The O(1) requirement immediately told me we need:
+1. Hash map for instant lookups
+2. Some ordered structure for tracking recency
+
+Approaches Considered
+---------------------
+
+Approach 1: Hash Map + Array
+- Store items in an array, track timestamps
+- Pros: Simple to understand
+- Cons: Finding and removing LRU item is O(n)
+- Verdict: ❌ Doesn't meet O(1) requirement
+
+Approach 2: Hash Map + Heap
+- Use min-heap with timestamps for LRU tracking
+- Pros: Finding LRU is O(1), removal is O(log n)
+- Cons: Updating recency requires O(log n) heap operations
+- Verdict: ❌ Still not O(1) for all operations
+
+Approach 3: Hash Map + Doubly Linked List ⭐
+- Hash map: key -> node pointer for O(1) access
+- Doubly linked list: maintains access order
+- Pros: ALL operations are O(1)!
+- Cons: Slightly more complex implementation
+- Verdict: ✅ Perfect! This is the elegant solution!
+
+Why I Chose Doubly Linked List
+-------------------------------
+The doubly linked list is the magic ingredient because:
+1. We can move any node to the head in O(1) time
+2. We can remove any node in O(1) time (thanks to prev/next pointers)
+3. We can remove from the tail in O(1) time
+4. Combined with hash map, we get instant access to any node
+
+The hash map gives us the "where is it?" and the linked list gives us the "when was it used?"
+
+Design Decisions
+----------------
+
+Decision 1: Sentinel Nodes
+- Used dummy head and tail nodes
+- Why: Eliminates special cases for empty list or single element
+- Impact: Cleaner code, fewer bugs, happier developer!
+
+Decision 2: Node Stores Both Key and Value
+- The node needs the key for eviction (to delete from hash map)
+- Why: When we evict from tail, we need to know which hash map entry to delete
+- Impact: Small memory overhead, big correctness win
+
+Decision 3: Separate Helper Methods
+- _remove_node, _add_to_head, _move_to_head, _remove_tail
+- Why: Single Responsibility Principle, cleaner logic
+- Impact: Main get/put methods are super readable
+
+Decision 4: Move to Head Pattern
+- Both get and put update recency the same way
+- Why: Consistency! Accessing or updating both make an item "recently used"
+- Impact: Unified behavior, easier to reason about
+
+Implementation Journey
+----------------------
+
+Step 1: Node Class
+Started with the simplest building block - a node with key, value, prev, next.
+This was straightforward and fun!
+
+Step 2: Initialization
+Set up the cache dict and sentinel nodes. Connected head.next to tail and
+tail.prev to head. This gives us an "empty" list structure that's never actually empty!
+
+Step 3: Helper Methods
+Implemented the linked list operations. This is where the magic happens:
+- _remove_node: Disconnect a node by updating prev/next pointers
+- _add_to_head: Insert node right after head sentinel
+- _move_to_head: Combine remove and add for existing nodes
+- _remove_tail: Take the LRU node (tail.prev) and remove it
+
+Step 4: Get Method
+Super clean! Check hash map, move node to head if found, return value or -1.
+The O(1) guarantee here is so satisfying!
+
+Step 5: Put Method
+Two cases:
+- Update existing: Change value, move to head
+- Add new: Create node, add to head, check capacity and evict if needed
+The eviction logic is my favorite part - just remove tail and delete from hash map!
+
+Challenges Encountered
+----------------------
+
+Challenge 1: Getting Pointer Updates Right
+Initially had a small bug in _remove_node where I wasn't updating both
+directions properly. Fixed by carefully tracing through the pointer updates.
+This is why I love doubly linked lists - they require precision!
+
+Challenge 2: Remembering to Delete from Hash Map on Eviction
+Almost forgot that evicting a node means removing from BOTH structures.
+Caught this while mentally testing the algorithm. Good thing I thought it through!
+
+Challenge 3: Test Case Design
+Wanted to cover all edge cases. The "get updates recency" test was particularly
+important - it proves that accessing an item keeps it alive. This is the
+essence of LRU behavior!
+
+What I Learned
+--------------
+
+1. Sentinel nodes are incredibly valuable for linked list problems
+   - They eliminate so many edge cases
+   - The code is cleaner and more maintainable
+   - Worth the tiny memory overhead
+
+2. Good abstraction makes complex algorithms simple
+   - The helper methods made get/put almost trivial to implement
+   - Each method has one clear responsibility
+   - Easy to test and debug
+
+3. The importance of comprehensive testing
+   - Edge cases like capacity=1 are crucial
+   - Testing eviction order validates the core algorithm
+   - Each test explores a different facet of the problem
+
+4. Data structure synergy is powerful
+   - Hash map alone: fast access, no order
+   - Linked list alone: good for order, slow access
+   - Together: O(1) everything! 🎉
+
+What I Enjoyed Most
+-------------------
+
+1. The "aha!" moment of seeing how the two structures complement each other
+2. The elegance of achieving O(1) for all operations
+3. Writing tests that explore different usage patterns
+4. The satisfaction of the interactive demo showing the cache state
+5. Creating the __repr__ method - debugging with visibility is so much better!
+
+Iterations Made
+---------------
+
+Iteration 1: Basic implementation without sentinel nodes
+- Realized I was writing too many special cases
+- Refactored to use sentinels - much better!
+
+Iteration 2: Added comprehensive docstrings
+- Made the code self-documenting
+- Future me (and others) will appreciate this
+
+Iteration 3: Enhanced testing
+- Started with 3 tests, grew to 9
+- Each new test caught edge cases or validated correctness
+- The invalid capacity test ensures we fail fast on bad input
+
+Iteration 4: Added debugging support
+- Implemented __len__ for easy size checking
+- Implemented __repr__ to visualize cache state
+- These made the demo much more engaging!
+
+Final Thoughts
+--------------
+
+This problem is a perfect example of why I love programming! It combines:
+- Theoretical elegance (O(1) complexity)
+- Practical application (caching is everywhere)
+- Clean design (data structure synergy)
+- Satisfying implementation (it just works!)
+
+The LRU Cache is one of those solutions that makes you smile when you understand
+it. The way the hash map and doubly linked list work together is like a beautiful
+dance - each partner doing what they do best, supporting each other perfectly.
+
+I'm energized and ready for the next problem! This was a fantastic warm-up! 🚀

@@ -1,0 +1,27 @@
+Problem 08: Distributed Rate Limiter - Time Breakdown
+
+Total Time: 52 minutes
+
+Phase Breakdown:
+- Algorithm Research & Design (10 min)
+  * Studied three algorithms
+  * Compared trade-offs
+  * Chose implementation approach
+
+- Redis Simulator (8 min)
+  * Thread-safe operations
+  * Sorted set support for sliding window
+
+- Algorithm Implementation (22 min)
+  * Fixed Window (6 min) - Simple!
+  * Sliding Window Log (8 min) - Precise!
+  * Token Bucket (8 min) - Elegant refill logic!
+
+- Unified Interface (4 min)
+
+- Testing (8 min)
+  * Algorithm-specific tests
+  * Performance benchmarking
+  * 566K req/sec achieved!
+
+Most enjoyable: Token bucket's burst handling and refill math!

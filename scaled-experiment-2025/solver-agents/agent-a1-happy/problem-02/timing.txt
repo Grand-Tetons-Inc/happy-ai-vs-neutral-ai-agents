@@ -1,0 +1,62 @@
+Merge K Sorted Lists - Time Breakdown
+======================================
+
+Total Time: ~50 minutes
+
+Phase Breakdown:
+----------------
+
+1. Understanding the Problem (6 minutes)
+   - Read and analyzed the requirements
+   - Visualized the merging process with examples
+   - Identified the optimization challenge (avoid O(NK) naive approach)
+   - Recalled two optimal approaches: heap and divide & conquer
+
+2. Solution Design (10 minutes)
+   - Planned the min heap approach first (most intuitive)
+   - Sketched the heap operations flow
+   - Designed the divide & conquer alternative
+   - Decided to implement BOTH approaches (both are beautiful!)
+   - Planned helper functions: create_linked_list, linked_list_to_list
+   - Thought through ListNode comparison for heap compatibility
+
+3. Implementation (20 minutes)
+   - Implemented ListNode class with __lt__ for heap (3 min)
+   - Implemented heap-based merge (8 min)
+     * Initialize heap with first nodes
+     * Main loop: pop, add to result, push next
+   - Implemented divide & conquer merge (6 min)
+     * Merge pairs iteratively
+     * Helper function for merging two lists
+   - Implemented helper functions (3 min)
+     * create_linked_list
+     * linked_list_to_list
+     * print_list
+
+4. Testing (10 minutes)
+   - Test 1: Basic merge with 3 lists (1 min)
+   - Test 2: Empty lists handling (1 min)
+   - Test 3: Single list (1 min)
+   - Test 4: Two lists (1 min)
+   - Test 5: Many lists (1 min)
+   - Test 6: Different lengths (1 min)
+   - Test 7: Duplicate values (1 min)
+   - Test 8: Negative numbers (1 min)
+   - Test 9: Both approaches agree (2 min)
+   - Created interactive demo showing both approaches
+
+5. Documentation (4 minutes)
+   - Wrote enthusiastic README comparing both approaches
+   - Added comprehensive docstrings
+   - Documented complexity analysis
+   - Explained why both approaches are equally good
+
+Notes:
+------
+- Implementing two approaches took longer but was totally worth it!
+- The heap approach is more intuitive
+- The divide & conquer approach is more elegant
+- Both achieve O(N log K) - beautiful!
+- ListNode.__lt__ was key to making heap comparisons work
+- Testing both approaches against each other validated correctness
+- This problem showcases algorithm design at its finest!

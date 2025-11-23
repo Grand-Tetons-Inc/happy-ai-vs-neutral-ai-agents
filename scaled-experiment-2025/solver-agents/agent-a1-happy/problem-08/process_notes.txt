@@ -1,0 +1,38 @@
+Problem 08: Distributed Rate Limiter - Process Notes
+
+=== ALGORITHM CHOICES ===
+
+Fixed Window: Chose for simplicity and speed. Perfect for high throughput!
+
+Sliding Window Log: Chose for precision. Uses sorted set - elegant!
+
+Token Bucket: Chose for burst handling. The refill math is beautiful!
+
+Bonus Sliding Window Counter: Hybrid approach - best of both worlds!
+
+=== KEY DECISIONS ===
+
+1. Redis simulation with thread-safe operations
+2. Unified interface for algorithm selection
+3. Rich metadata in responses
+4. Comprehensive testing including performance
+
+=== CHALLENGES ===
+
+Token refill calculation: Needed to handle partial time intervals correctly
+Sorted set operations: Implemented Z* commands for sliding window log
+Thread safety: Added locks to simulate atomic Redis operations
+
+=== INSIGHTS ===
+
+Each algorithm has perfect use cases! No "best" algorithm - depends on requirements:
+- High traffic + OK with small bursts → Fixed Window
+- Need precision → Sliding Window Log
+- Bursty traffic → Token Bucket
+
+=== PERFORMANCE ===
+
+Achieved 566K req/sec - far exceeds requirements!
+All algorithms are highly optimized.
+
+This was a joy to implement - love comparing algorithm trade-offs!
